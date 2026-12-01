@@ -1,0 +1,9 @@
+int fold(int n) {
+    if (n <= 1) return n;
+    return n + fold(n - 1);
+}
+int main() {
+    int value = fold(4);
+    putint(value); putch(10);
+    return value;
+}

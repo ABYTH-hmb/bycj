@@ -1,0 +1,6 @@
+int global_empty[0];
+int keep(int row[][0]) { return 7; }
+int main() {
+    int local_empty[2][0];
+    return keep(local_empty);
+}

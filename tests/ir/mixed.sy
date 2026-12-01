@@ -1,0 +1,24 @@
+const int k[2][3] = {{3}, {2,4}};
+const float scale = 0x1.8p+0;
+int counter;
+int inc(){ counter = counter+1; return counter; }
+float bias(float a[], int offset){ return a[offset]+scale; }
+int main(){
+    float a[2][3] = {{1.25}, {2.5,3.0}};
+    int i=0,s=0;
+    while (i<4) {
+        i=i+1;
+        if(i==2) continue;
+        int j=0;
+        while(j<3) {
+            j=j+1;
+            if(j==2) break;
+            s=s+i;
+        }
+    }
+    if (counter && inc()) s=99;
+    if (1 || inc()) s=s+k[1][1];
+    float b=bias(a[1],0);
+    putint(s); putch(32); putfloat(b); putch(32); putint(counter); putch(10);
+    return s+b;
+}

@@ -1,0 +1,73 @@
+/* SysY typed three-address IR, executable C11 serialization */
+#include <stdint.h>
+#include <stddef.h>
+#include <math.h>
+_Static_assert(sizeof(float) == 4, "SysY requires f32");
+extern int32_t getint(void), getch(void), getarray(int32_t *), getfarray(float *);
+extern float getfloat(void);
+extern void putint(int32_t), putch(int32_t), putfloat(float), putarray(int32_t,int32_t *), putfarray(int32_t,float *);
+extern void putf(const char *, ...), _sysy_starttime(int32_t), _sysy_stoptime(int32_t);
+static int32_t v_13 = 3;
+float fn_14(float *v_15, int32_t v_16);
+int32_t main(void);
+
+float fn_14(float *v_15, int32_t v_16) { /* SysY score */
+    {
+    int32_t ir_t1 = *(&v_16);
+    ptrdiff_t ir_t2 = (ptrdiff_t)ir_t1;
+    ptrdiff_t ir_t3 = ir_t2 * 3;
+    ptrdiff_t ir_t4 = (ptrdiff_t)0;
+    ptrdiff_t ir_t5 = ir_t3 + ir_t4;
+    float * ir_t6 = v_15 + ir_t5;
+    float ir_t7 = *ir_t6;
+    int32_t ir_t8 = *(&v_16);
+    ptrdiff_t ir_t9 = (ptrdiff_t)ir_t8;
+    ptrdiff_t ir_t10 = ir_t9 * 3;
+    ptrdiff_t ir_t11 = (ptrdiff_t)1;
+    ptrdiff_t ir_t12 = ir_t10 + ir_t11;
+    float * ir_t13 = v_15 + ir_t12;
+    float ir_t14 = *ir_t13;
+    float ir_t15 = (float)2;
+    float ir_t16 = (ir_t14) * (ir_t15);
+    float ir_t17 = (ir_t7) + (ir_t16);
+    int32_t ir_t18 = *(&v_16);
+    ptrdiff_t ir_t19 = (ptrdiff_t)ir_t18;
+    ptrdiff_t ir_t20 = ir_t19 * 3;
+    ptrdiff_t ir_t21 = (ptrdiff_t)2;
+    ptrdiff_t ir_t22 = ir_t20 + ir_t21;
+    float * ir_t23 = v_15 + ir_t22;
+    float ir_t24 = *ir_t23;
+    float ir_t25 = (ir_t17) + (ir_t24);
+    return ir_t25;
+    }
+}
+
+int32_t main(void) { /* SysY main */
+    {
+    float v_18[6] = {0};
+    v_18[0] = 0x1.800000p0f;
+    float ir_t26 = (float)2;
+    v_18[1] = ir_t26;
+    v_18[3] = 0x1.c00000p1f;
+    float ir_t27 = (float)1;
+    v_18[4] = ir_t27;
+    float ir_t28 = (float)4;
+    v_18[5] = ir_t28;
+    int32_t v_19;
+    float ir_t29 = fn_14(v_18, 0);
+    int32_t ir_t30 = (int32_t)ir_t29;
+    v_19 = ir_t30;
+    int32_t v_20;
+    float ir_t31 = fn_14(v_18, 1);
+    int32_t ir_t32 = (int32_t)ir_t31;
+    v_20 = ir_t32;
+    int32_t ir_t33 = *(&v_19);
+    int32_t ir_t34 = (ir_t33) * (10);
+    int32_t ir_t35 = *(&v_20);
+    int32_t ir_t36 = (ir_t34) + (ir_t35);
+    putint(ir_t36);
+    putch(10);
+    int32_t ir_t37 = *(&v_20);
+    return ir_t37;
+    }
+}

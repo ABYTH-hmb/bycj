@@ -1,0 +1,46 @@
+/* SysY typed three-address IR, executable C11 serialization */
+#include <stdint.h>
+#include <stddef.h>
+#include <math.h>
+_Static_assert(sizeof(float) == 4, "SysY requires f32");
+extern int32_t getint(void), getch(void), getarray(int32_t *), getfarray(float *);
+extern float getfloat(void);
+extern void putint(int32_t), putch(int32_t), putfloat(float), putarray(int32_t,int32_t *), putfarray(int32_t,float *);
+extern void putf(const char *, ...), _sysy_starttime(int32_t), _sysy_stoptime(int32_t);
+static int32_t v_13 = 0;
+int32_t fn_14(void);
+int32_t main(void);
+
+int32_t fn_14(void) { /* SysY tick */
+    {
+    int32_t ir_t1 = *(&v_13);
+    int32_t ir_t2 = (ir_t1) + (1);
+    *(&v_13) = ir_t2;
+    return 1;
+    }
+}
+
+int32_t main(void) { /* SysY main */
+    {
+    *(&v_13) = 0;
+    if (0 != 0) goto ir_rhs5; else goto ir_join4;
+ir_rhs5: ;
+    int32_t ir_t6 = fn_14();
+    if (ir_t6 != 0) goto ir_if3; else goto ir_join4;
+ir_if3: ;
+    *(&v_13) = 99;
+ir_join4: ;
+    if (1 != 0) goto ir_if7; else goto ir_rhs9;
+ir_rhs9: ;
+    int32_t ir_t10 = fn_14();
+    if (ir_t10 != 0) goto ir_if7; else goto ir_join8;
+ir_if7: ;
+    {
+    }
+ir_join8: ;
+    int32_t ir_t11 = *(&v_13);
+    putint(ir_t11);
+    putch(10);
+    return 0;
+    }
+}

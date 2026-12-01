@@ -1,0 +1,10 @@
+int hits;
+int tick() { hits = hits + 1; return hits; }
+int main() {
+    int flag = 0;
+    if (flag && tick()) hits = 90;
+    if (1 || tick()) flag = 1;
+    if (flag && tick()) flag = 2;
+    putint(hits); putch(32); putint(flag); putch(10);
+    return hits;
+}

@@ -1,0 +1,78 @@
+/* SysY typed three-address IR, executable C11 serialization */
+#include <stdint.h>
+#include <stddef.h>
+#include <math.h>
+_Static_assert(sizeof(float) == 4, "SysY requires f32");
+extern int32_t getint(void), getch(void), getarray(int32_t *), getfarray(float *);
+extern float getfloat(void);
+extern void putint(int32_t), putch(int32_t), putfloat(float), putarray(int32_t,int32_t *), putfarray(int32_t,float *);
+extern void putf(const char *, ...), _sysy_starttime(int32_t), _sysy_stoptime(int32_t);
+float fn_13(float *v_14, int32_t v_15);
+int32_t main(void);
+
+float fn_13(float *v_14, int32_t v_15) { /* SysY sum */
+    {
+    int32_t v_16;
+    v_16 = 0;
+    int32_t v_17;
+    float v_18;
+    float ir_t1 = (float)0;
+    v_18 = ir_t1;
+ir_while2: ;
+    int32_t ir_t5 = *(&v_16);
+    int32_t ir_t6 = *(&v_15);
+    int32_t ir_t7 = (ir_t5) < (ir_t6);
+    if (ir_t7 != 0) goto ir_body4; else goto ir_exit3;
+ir_body4: ;
+    {
+    *(&v_17) = 0;
+ir_while8: ;
+    int32_t ir_t11 = *(&v_17);
+    int32_t ir_t12 = (ir_t11) < (3);
+    if (ir_t12 != 0) goto ir_body10; else goto ir_exit9;
+ir_body10: ;
+    {
+    float ir_t13 = *(&v_18);
+    int32_t ir_t14 = *(&v_16);
+    ptrdiff_t ir_t15 = (ptrdiff_t)ir_t14;
+    ptrdiff_t ir_t16 = ir_t15 * 3;
+    int32_t ir_t17 = *(&v_17);
+    ptrdiff_t ir_t18 = (ptrdiff_t)ir_t17;
+    ptrdiff_t ir_t19 = ir_t16 + ir_t18;
+    float * ir_t20 = v_14 + ir_t19;
+    float ir_t21 = *ir_t20;
+    float ir_t22 = (ir_t13) + (ir_t21);
+    *(&v_18) = ir_t22;
+    int32_t ir_t23 = *(&v_17);
+    int32_t ir_t24 = (ir_t23) + (1);
+    *(&v_17) = ir_t24;
+    }
+    goto ir_while8;
+ir_exit9: ;
+    int32_t ir_t25 = *(&v_16);
+    int32_t ir_t26 = (ir_t25) + (1);
+    *(&v_16) = ir_t26;
+    }
+    goto ir_while2;
+ir_exit3: ;
+    float ir_t27 = *(&v_18);
+    return ir_t27;
+    }
+}
+
+int32_t main(void) { /* SysY main */
+    {
+    float v_20[6] = {0};
+    v_20[0] = 0x1.800000p0f;
+    v_20[3] = 0x1.400000p1f;
+    float ir_t28 = (float)3;
+    v_20[4] = ir_t28;
+    float v_21;
+    float ir_t29 = fn_13(v_20, 2);
+    v_21 = ir_t29;
+    float ir_t30 = *(&v_21);
+    putfloat(ir_t30);
+    putch(10);
+    return 0;
+    }
+}

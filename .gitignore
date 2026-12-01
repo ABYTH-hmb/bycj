@@ -1,0 +1,5 @@
+/build/
+/reports/
+/template_reports/template.docx
+__pycache__/
+*.pyc

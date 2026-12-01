@@ -1,0 +1,1 @@
+int x; int touch(){x=7;putint(x);return 1;} int main(){x=1;if(0&&touch())x=90;if(x&&touch())x=x+1;return x;}

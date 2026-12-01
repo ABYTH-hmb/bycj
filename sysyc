@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eo pipefail
+project="$(cd "$(dirname "$0")" && pwd)"
+if [[ -z "${CANGJIE_HOME:-}" ]]; then
+    source "${SYSY_CJ_ENV:-$HOME/bianyi/cangjie-sdk-linux-x64-1.0.5/cangjie/envsetup.sh}"
+fi
+exec "$project/build/sysyc" "$@"

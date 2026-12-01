@@ -1,0 +1,15 @@
+int count;
+int next(int x) { count = count+1; return x+count; }
+int sum6(int a,int b,int c,int d,int e,int f) { return a+b+c+d+e+f; }
+int loop(int n) {
+    int i=0, total=0;
+    while (i<n) {
+        total=total+sum6(next(i),next(1),next(2),next(3),next(4),next(5));
+        i=i+1;
+    }
+    return total;
+}
+int main() {
+    int r=loop(getint());
+    putint(r); putch(32); putint(count); putch(10); return r;
+}

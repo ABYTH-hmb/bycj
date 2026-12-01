@@ -1,0 +1,11 @@
+编号,阶段,规范与接口,正例,反例或观察点,证据
+F01,4.1,主程序和可复用接口,price,缺失或错误的main见语义边界检查,logs/semantics.txt
+F02,4.2,进制与浮点指数及注释,T6.tokens,A1-A3,logs/frontend.txt
+F03,4.3,优先级与最近else,T3.ast,B1-B3,logs/frontend.txt
+F04,4.4A,作用域和标量转换,filter和conversion,E01/E02/E13,logs/student-filter.check
+F05,4.4B,短路和循环跳转,gates和filter,E13_break,logs/ir/short.c
+F06,4.4B,递归与调用,digit_sum,E03-E06/E09/E10,logs/ir/function.c
+F07,4.4C,多维数组和形参,row_score,E07/E08/E13_dimension,logs/ir/array.c
+F08,4.4C,初值展开与全局补零,float_array和global_zero,过量初值和非法维度见边界检查,logs/semantics.txt
+F09,4.4D,静态诊断与IR运行,15组项目及配套程序,课程13类错误,logs/results.json
+F10,4.5,RV64参数栈帧和优化前提,输入5时返回17,目的与源寄存器不同时复制不可删除,logs/learn45.json

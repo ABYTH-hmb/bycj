@@ -1,0 +1,14 @@
+[
+  {"id":"T1","src":"int main(){int a=3; int b=a+5; return b;}","exit":8},
+  {"id":"T2","src":"int main(){int x=1; int y=x+x; return y;}","exit":2},
+  {"id":"T3","src":"int main(){int a; if(0)a=1;else a=2;return a;}","exit":2},
+  {"id":"T4","src":"int fact(int n){if(n<=1)return 1;return n*fact(n-1);} int main(){int x=fact(5);putint(x);putch(10);return x;}","out":"120\n","exit":120},
+  {"id":"T5","src":"int main(){int a[10];int i=0;while(i<10){a[i]=i;i=i+1;}return a[9];}","exit":9},
+  {"id":"T6","src":"int main(){float pi=3.0;float c=2*pi;return c;}","exit":6},
+  {"id":"T7","src":"int main(){return 42;}","exit":42},
+  {"id":"stack-args","src":"int sum(int a,int b,int c,int d,int e,int f,int g,int h,int i,int j,int k){return a+b+c+d+e+f+g+h+i+j+k;} int main(){return sum(1,2,3,4,5,6,7,8,9,10,11);}","exit":66},
+  {"id":"mixed-args","src":"float get(float a,float b,float c,float d,float e,float f,float g,float h,float i,float j,int n){return a+b+c+d+e+f+g+h+i+j+n;} int main(){return get(1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.5,10.5,3);}","exit":59},
+  {"id":"global-side-effect","src":"int x; int touch(){x=7;putint(x);return 1;} int main(){x=1;if(0&&touch())x=90;if(x&&touch())x=x+1;return x;}","out":"7","exit":8},
+  {"id":"large-frame","src":"int pick(int x){int a[720];a[719]=x;return a[719];} int main(){return pick(51);}","exit":51},
+  {"id":"float-signed-zero","src":"int main(){float a=-0.0;putfloat(a);return a;}","out":"-0x0p+0","exit":0}
+]

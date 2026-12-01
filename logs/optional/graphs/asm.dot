@@ -1,0 +1,21 @@
+digraph RV64 {
+graph [rankdir=TB];
+node [shape=box, fontname="DejaVu Sans Mono", fontsize=10];
+subgraph cluster_0 {
+label="main";
+f0b0 [label="0\nmain:\nmv t4, sp\naddi sp, sp, -96\nsd ra, -8(t4)\nsd s0, -16(t4)\nmv s0, t4\ncall getint\nmv t0, a0\nsw t0, -48(s0)\nlw t0, -48(s0)\nsw t0, -44(s0)\nlw t0, -44(s0)\nsw t0, -56(s0)\nlw t0, -56(s0)\nli t1, 5\nslt t0, t1, t0\nsw t0, -60(s0)\nlw t0, -60(s0)\nbnez t0, .Lir_if2"];
+f0b0 -> f0b2 [label="taken"];
+f0b0 -> f0b1 [label="next"];
+f0b1 [label="18\nj .Lir_else4"];
+f0b1 -> f0b3 [label=""];
+f0b2 [label="19\n.Lir_if2:\nlw t0, -44(s0)\nsw t0, -64(s0)\nla t6, v_13\nlw t0, 0(t6)\nsw t0, -68(s0)\nlw t0, -64(s0)\nlw t1, -68(s0)\nmulw t0, t0, t1\nsw t0, -72(s0)\nlw t0, -72(s0)\nli t1, 2\nsubw t0, t0, t1\nsw t0, -76(s0)\nlw t0, -76(s0)\nsw t0, -52(s0)\nj .Lir_join3"];
+f0b2 -> f0b4 [label=""];
+f0b3 [label="35\n.Lir_else4:\nlw t0, -44(s0)\nsw t0, -80(s0)\nla t6, v_13\nlw t0, 0(t6)\nsw t0, -84(s0)\nlw t0, -80(s0)\nlw t1, -84(s0)\nmulw t0, t0, t1\nsw t0, -88(s0)\nlw t0, -88(s0)\nsw t0, -52(s0)"];
+f0b3 -> f0b4 [label="next"];
+f0b4 [label="46\n.Lir_join3:\nlw t0, -52(s0)\nsw t0, -92(s0)\nlw a0, -92(s0)\ncall putint\nli a0, 10\ncall putch\nlw t0, -52(s0)\nsw t0, -96(s0)\nlw a0, -96(s0)\nj .Lrv_return_main"];
+f0b4 -> f0b6 [label=""];
+f0b5 [label="56\nli a0, 0"];
+f0b5 -> f0b6 [label="next"];
+f0b6 [label="57\n.Lrv_return_main:\nld ra, -8(s0)\nmv sp, s0\nld s0, -16(sp)\nret"];
+}
+}

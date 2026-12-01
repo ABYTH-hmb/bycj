@@ -1,0 +1,7 @@
+[
+  {"name":"price","in":"8\n","out":"22\n","exit":22},
+  {"name":"row_score","in":"","out":"59\n","exit":9},
+  {"name":"digit_sum","in":"3075\n","out":"15\n","exit":15},
+  {"name":"filter","in":"","out":"4 16\n","exit":16},
+  {"name":"gates","in":"","out":"2\n","exit":2}
+]

@@ -1,0 +1,12 @@
+const int COLS = 3;
+float score(float grid[][COLS], int row) {
+    return grid[row][0] + grid[row][1] * 2 + grid[row][2];
+}
+int main() {
+    float a[2][3] = {{0x1.8p+0, 2}, {3.5, 1, 4}};
+    int first = score(a, 0);
+    int second = score(a, 1);
+    putint(first * 10 + second);
+    putch(10);
+    return second;
+}

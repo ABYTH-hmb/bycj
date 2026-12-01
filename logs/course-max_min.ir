@@ -1,0 +1,74 @@
+/* SysY typed three-address IR, executable C11 serialization */
+#include <stdint.h>
+#include <stddef.h>
+#include <math.h>
+_Static_assert(sizeof(float) == 4, "SysY requires f32");
+extern int32_t getint(void), getch(void), getarray(int32_t *), getfarray(float *);
+extern float getfloat(void);
+extern void putint(int32_t), putch(int32_t), putfloat(float), putarray(int32_t,int32_t *), putfarray(int32_t,float *);
+extern void putf(const char *, ...), _sysy_starttime(int32_t), _sysy_stoptime(int32_t);
+int32_t main(void);
+
+int32_t main(void) { /* SysY main */
+    {
+    int32_t v_14[5] = {0};
+    v_14[0] = 1;
+    v_14[1] = 2;
+    v_14[2] = 3;
+    v_14[3] = 4;
+    v_14[4] = 5;
+    int32_t v_15;
+    v_15 = 1;
+    int32_t v_16;
+    v_16 = 1;
+    int32_t v_17;
+    v_17 = 1;
+ir_while1: ;
+    int32_t ir_t4 = *(&v_15);
+    int32_t ir_t5 = (ir_t4) < (5);
+    if (ir_t5 != 0) goto ir_body3; else goto ir_exit2;
+ir_body3: ;
+    {
+    int32_t ir_t8 = *(&v_15);
+    ptrdiff_t ir_t9 = (ptrdiff_t)ir_t8;
+    int32_t * ir_t10 = v_14 + ir_t9;
+    int32_t ir_t11 = *ir_t10;
+    int32_t ir_t12 = *(&v_16);
+    int32_t ir_t13 = (ir_t11) > (ir_t12);
+    if (ir_t13 != 0) goto ir_if6; else goto ir_join7;
+ir_if6: ;
+    int32_t ir_t14 = *(&v_15);
+    ptrdiff_t ir_t15 = (ptrdiff_t)ir_t14;
+    int32_t * ir_t16 = v_14 + ir_t15;
+    int32_t ir_t17 = *ir_t16;
+    *(&v_16) = ir_t17;
+ir_join7: ;
+    int32_t ir_t20 = *(&v_15);
+    ptrdiff_t ir_t21 = (ptrdiff_t)ir_t20;
+    int32_t * ir_t22 = v_14 + ir_t21;
+    int32_t ir_t23 = *ir_t22;
+    int32_t ir_t24 = *(&v_17);
+    int32_t ir_t25 = (ir_t23) < (ir_t24);
+    if (ir_t25 != 0) goto ir_if18; else goto ir_join19;
+ir_if18: ;
+    int32_t ir_t26 = *(&v_15);
+    ptrdiff_t ir_t27 = (ptrdiff_t)ir_t26;
+    int32_t * ir_t28 = v_14 + ir_t27;
+    int32_t ir_t29 = *ir_t28;
+    *(&v_17) = ir_t29;
+ir_join19: ;
+    int32_t ir_t30 = *(&v_15);
+    int32_t ir_t31 = (ir_t30) + (1);
+    *(&v_15) = ir_t31;
+    }
+    goto ir_while1;
+ir_exit2: ;
+    int32_t ir_t32 = *(&v_16);
+    putint(ir_t32);
+    putch(32);
+    int32_t ir_t33 = *(&v_17);
+    putint(ir_t33);
+    putch(10);
+    return 0;
+    }
+}

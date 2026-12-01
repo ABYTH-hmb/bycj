@@ -1,0 +1,7 @@
+float row_value(float row[], int k) { return row[k] + 0.5; }
+int main() {
+    float data[2][3] = {{2}, {4, 5.5}};
+    float value = row_value(data[1], 1);
+    putfloat(value); putch(10);
+    return value + data[0][2];
+}

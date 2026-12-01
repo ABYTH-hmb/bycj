@@ -1,0 +1,6 @@
+int main() {
+    tensor int left[2][3];
+    tensor int right[2][2];
+    tensor int out[2][2] = left @ right;
+    return 0;
+}

@@ -1,0 +1,10 @@
+int digits(int n) {
+    if (n < 10) return n;
+    return digits(n / 10) + n % 10;
+}
+int main() {
+    int result = digits(getint());
+    putint(result);
+    putch(10);
+    return result;
+}

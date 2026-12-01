@@ -1,0 +1,12 @@
+int read_count;
+int bias() { read_count = read_count + 1; return 1; }
+
+int main() {
+    const int N = 2;
+    tensor int a[N][3] = {{1, 2, 3}, {4, 5, 6}};
+    tensor int b[3][2] = {{7, 8}, {9, 10}, {11, 12}};
+    tensor int c[2][2] = a @ b + bias();
+    putint(c[0][0]); putch(32); putint(c[0][1]); putch(10);
+    putint(c[1][0]); putch(32); putint(c[1][1]); putch(10);
+    return read_count;
+}

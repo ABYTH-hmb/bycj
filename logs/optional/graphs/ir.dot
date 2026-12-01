@@ -1,0 +1,15 @@
+digraph IR {
+graph [rankdir=TB];
+node [shape=box, fontname="DejaVu Sans Mono", fontsize=10];
+subgraph cluster_0 {
+label="main";
+f0b0 [label="entry\nint32_t v_15;\nint32_t ir_t1 = getint();\nv_15 = ir_t1;\nint32_t v_16;\nint32_t ir_t5 = *(&v_15);\nint32_t ir_t6 = (ir_t5) > (5);\nbranch ir_t6 != 0"];
+f0b0 -> f0b1 [label="true"];
+f0b0 -> f0b2 [label="false"];
+f0b1 [label="ir_if2\nint32_t ir_t7 = *(&v_15);\nint32_t ir_t8 = *(&v_13);\nint32_t ir_t9 = (ir_t7) * (ir_t8);\nint32_t ir_t10 = (ir_t9) - (2);\n*(&v_16) = ir_t10;\njump "];
+f0b1 -> f0b3 [label=""];
+f0b2 [label="ir_else4\nint32_t ir_t11 = *(&v_15);\nint32_t ir_t12 = *(&v_13);\nint32_t ir_t13 = (ir_t11) * (ir_t12);\n*(&v_16) = ir_t13;\njump "];
+f0b2 -> f0b3 [label=""];
+f0b3 [label="ir_join3\nint32_t ir_t14 = *(&v_16);\nputint(ir_t14);\nputch(10);\nint32_t ir_t15 = *(&v_16);\nreturn ir_t15"];
+}
+}

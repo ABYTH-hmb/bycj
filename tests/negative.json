@@ -1,0 +1,23 @@
+[
+  ["A1","A",2,"int main(){\n  return 2 ~ 1;\n}"],
+  ["A2","A",2,"int main(){\n  /* missing terminator"],
+  ["A3","A",2,"int main(){\n  return 09;\n}"],
+  ["B1","B",2,"int main(){\n  int a[2;\n  return 0;\n}"],
+  ["B2","B",2,"int main(){\n  int a = ;\n}"],
+  ["B3","B",2,"int main(){\n  return 1 < 2;\n}"],
+  ["E01","1",2,"int main(){\n  return ghost;\n}"],
+  ["E02","2",2,"int main(){ int v;\n  int v; return 0;\n}"],
+  ["E03","3",2,"int main(){\n  return nowhere();\n}"],
+  ["E04","4",2,"int foo(){return 1;}\nint foo(){return 2;}\nint main(){return foo();}"],
+  ["E05","5",2,"int main(){ int v=2;\n  return v();\n}"],
+  ["E06","6",2,"int f(){return 0;}\nint main(){return f;}"],
+  ["E07","7",2,"int main(){ int a[2];\n  return a[1.5];\n}"],
+  ["E08","8",2,"int main(){ int a=1;\n  return a[0];\n}"],
+  ["E09","9",2,"int f(int n){return n;}\nint main(){return f(1,2);}"],
+  ["E10","10",2,"void f(){\n  return 1;\n}\nint main(){return 0;}"],
+  ["E11","11",2,"void f(){return;}\nint main(){return f()+1;}"],
+  ["E12","12",2,"int main(){int a[2];\n  a=1;return 0;\n}"],
+  ["E13","13",2,"int main(){const int n=3;\n  n=4;return n;\n}"],
+  ["E13_break","13",2,"int main(){\n  break;return 0;\n}"],
+  ["E13_dimension","13",2,"int main(){\n  int a[-1];return 0;\n}"]
+]

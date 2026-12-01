@@ -1,0 +1,13 @@
+int main() {
+    int i = 0, sum = 0;
+    while (i < 12) {
+        i = i + 1;
+        if (i % 2 == 0) continue;
+        if (i > 7) break;
+        sum = sum + i;
+    }
+    { int sum = 4; putint(sum); putch(32); }
+    putint(sum);
+    putch(10);
+    return sum;
+}

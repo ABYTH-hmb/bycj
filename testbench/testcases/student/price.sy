@@ -1,0 +1,10 @@
+const int RATE = 3;
+int main() {
+    int units = getint();
+    int cost;
+    if (units > 5) cost = units * RATE - 2;
+    else cost = units * RATE;
+    putint(cost);
+    putch(10);
+    return cost;
+}

@@ -1,0 +1,1 @@
+float get(float a,float b,float c,float d,float e,float f,float g,float h,float i,float j,int n){return a+b+c+d+e+f+g+h+i+j+n;} int main(){return get(1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.5,10.5,3);}
